@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronah Mbewe — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+/* ── TOKENS ── */
+:root {
+  --white:   #FFFFFF;
+  --off:     #F8F8F8;
+  --ink:     #0F0F0F;
+  --ink2:    #1A1A2E;
+  --navy:    #0F2D6B;
+  --navy2:   #0A2254;
+  --amber:   #C8860A;
+  --amber2:  #A06C08;
+  --muted:   #6B7280;
+  --border:  #E5E7EB;
+  --border2: #D1D5DB;
+  --contact-bg: #0F1A2E;
+  --F: 'Playfair Display', Georgia, serif;
+  --G: 'DM Sans', system-ui, sans-serif;
+  --M: 'DM Mono', monospace;
+}
+
+/* ── BASE ── */
+body {
+  font-family: var(--G);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── NAV ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--F);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--navy); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover { color: var(--navy); }
+}
+
+.nav-cta {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--white) !important;
+  background: var(--navy);
+  padding: 8px 20px;
+  border-radius: 2px;
+  letter-spacing: 0.06em !important;
+  transition: background 0.2s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-cta:hover { background: var(--navy2) !important; }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 60px 5% 0;
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-left { padding: 4rem 0; }
+
+.hero-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 2rem;
+}
+
+.available-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: blink 2.5s ease infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-title {
+  font-family: var(--F);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--navy);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 460px;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.hero-desc strong { color: var(--ink); font-weight: 500; }
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--G);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-navy { background: var(--navy); color: var(--white); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-navy:hover { background: var(--navy2); }
+}
+
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border2); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover { border-color: var(--navy); color: var(--navy); }
+}
+
+/* HERO RIGHT — info panel */
+.hero-right {
+  padding: 4rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 4rem;
+}
+
+.info-row {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.info-val {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.info-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+  font-weight: 300;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  background: var(--navy);
+  padding: 13px 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-item {
+  font-family: var(--M);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  padding: 0 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.marquee-item::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 100px 5%; }
+
+.section-label {
+  font-family: var(--M);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: var(--F);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+/* ── ABOUT ── */
+.about { background: var(--white); }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  margin-top: 3.5rem;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--muted);
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+
+.about-text p strong { color: var(--ink); font-weight: 500; }
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.atag {
+  font-family: var(--M);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 5px 13px;
+  border: 1.5px solid var(--border2);
+  border-radius: 2px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atag:hover { border-color: var(--navy); color: var(--navy); }
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-cell {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.stat-cell:nth-child(2n) { border-right: none; }
+.stat-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+.stat-num {
+  font-family: var(--F);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── SERVICES ── */
+.services { background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 3.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.service-item {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.service-item:last-child { border-right: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .service-item:hover { background: var(--white); }
+}
+
+.service-num {
+  font-family: var(--M);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  margin-bottom: 1.2rem;
+}
+
+.service-name {
+  font-family: var(--F);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.service-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* ── PROJECTS ── */
+.projects { background: var(--white); }
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3.5rem;
+}
+
+.gh-all {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border2);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gh-all:hover { color: var(--navy); border-color: var(--navy); }
+}
+
+.proj-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.proj-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proj-row:hover { background: var(--off); padding-left: 1.5rem; padding-right: 1.5rem; margin: 0 -1.5rem; }
+  .proj-row:hover .proj-arrow { opacity: 1; transform: translateX(0); }
+}
+
+.proj-index {
+  font-family: var(--M);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.proj-badge {
+  font-family: var(--M);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.badge-agri { background: #ECFDF5; color: #065F46; }
+.badge-fs   { background: #EFF6FF; color: #1E40AF; }
+.badge-da   { background: #FFFBEB; color: #92400E; }
+.badge-cy   { background: #FFF1F2; color: #9F1239; }
+.badge-co   { background: #F5F3FF; color: #4C1D95; }
+
+.proj-name {
+  font-family: var(--F);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+  line-height: 1.1;
+}
+
+.proj-desc {
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+  font-weight: 300;
+  margin-bottom: 0.7rem;
+}
+
+.proj-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.stack-tag {
+  font-family: var(--M);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+}
+
+.proj-arrow {
+  font-size: 1.1rem;
+  color: var(--navy);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.proj-soon { opacity: 0.4; pointer-events: none; }
+
+/* ── SKILLS ── */
+.skills { background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 3.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-col {
+  padding: 2rem 1.8rem;
+  border-right: 1px solid var(--border);
+}
+
+.skill-col:last-child { border-right: none; }
+.skill-col:nth-child(n+4) { border-top: 1px solid var(--border); }
+
+.skill-col-title {
+  font-family: var(--M);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.skill-item::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.skill-item.learning::before { background: var(--border2); }
+
+.learning-tag {
+  font-family: var(--M);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: #FFFBEB;
+  color: var(--amber2);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+/* ── CONTACT ── */
+.contact { background: var(--contact-bg); }
+.contact .section-label { color: var(--amber); }
+.contact .section-title { color: var(--white); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 3.5rem;
+  align-items: start;
+}
+
+.contact-intro {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.contact-intro strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+.contact-links { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-link:hover {
+    border-color: rgba(200,134,10,0.4);
+    background: rgba(200,134,10,0.05);
+  }
+}
+
+.cl-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cl-icon svg { width: 16px; height: 16px; fill: none; stroke: rgba(255,255,255,0.5); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.cl-label {
+  font-family: var(--M);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 2px;
+}
+
+.cl-val { font-size: 0.88rem; color: rgba(255,255,255,0.7); font-weight: 400; }
+
+/* FORM */
+.cform { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+.field label {
+  font-family: var(--M);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+.field input, .field textarea {
+  font-family: var(--G);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  padding: 11px 14px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: rgba(200,134,10,0.5);
+  background: rgba(255,255,255,0.06);
+}
+
+.field input::placeholder, .field textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+  font-size: 0.85rem;
+}
+
+.btn-amber { background: var(--amber); color: var(--white); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-amber:hover { background: var(--amber2); }
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink2);
+  padding: 1.8rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-logo {
+  font-family: var(--F);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.footer-logo span { color: var(--amber); }
+
+.footer-copy {
+  font-family: var(--M);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.06em;
+}
+
+
+/* PHOTO */
+.hero-photo-wrap {
+  position: relative;
+  width: 260px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-bottom: 2rem;
+}
+
+.hero-photo {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border: 2px solid var(--navy);
+  filter: grayscale(15%);
+}
+
+.hero-photo-placeholder {
+  width: 260px;
+  height: 320px;
+  background: var(--off);
+  border: 2px solid var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.hero-photo-placeholder svg {
+  width: 56px;
+  height: 56px;
+  stroke: var(--border2);
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-photo-placeholder span {
+  font-family: var(--M);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--border2);
+}
+
+.hero-photo-label {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  background: var(--navy);
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-photo-label span {
+  font-family: var(--M);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.hero-photo-label strong {
+  font-family: var(--M);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+.reveal.d4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-photo-wrap { display: none; }
+  .hero-right { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 2rem; }
+  .about-layout, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
+  .service-item:nth-child(2n) { border-right: none; }
+  .skill-col:nth-child(2n) { border-right: none; }
+  .proj-row { grid-template-columns: 40px 1fr; }
+  .proj-arrow { display: none; }
+  .frow { grid-template-columns: 1fr; }
+  .nav-links li:not(:last-child) { display: none; }
+}
+
+@media (max-width: 600px) {
+  .services-grid, .skills-grid { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  .available-dot { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Ronah <span>Mbewe</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  
+  <div class="hero-photo-wrap reveal">
+    <div class="hero-photo-placeholder">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Your photo</span>
+    </div>
+    <div class="hero-photo-label">
+      <span>Ronah Mbewe</span>
+      <strong>Available</strong>
+    </div>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-available reveal"><span class="available-dot"></span>Available for opportunities</div>
+    <h1 class="hero-title reveal d1">
+      Software<br>
+      <em>Developer</em><br>
+      &amp; Builder.
+    </h1>
+    <p class="hero-desc reveal d2">
+      Full-stack developer from <strong>Lusaka, Zambia.</strong> I build hospital systems, farmer platforms, and data tools. Expanding into <strong>data analysis</strong> and <strong>cybersecurity.</strong>
+    </p>
+    <div class="hero-actions reveal d3">
+      <a href="#projects" class="btn btn-navy">View Projects</a>
+      <a href="https://github.com/ronah24" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-right reveal d2">
+    <div class="info-row">
+      <div class="info-label">Status</div>
+      <div class="info-val">Open to Work</div>
+      <div class="info-sub">Full-time · Freelance · Remote</div>
+    </div>
+    <div class="info-row">
+      <div class="info-label">Location</div>
+      <div class="info-val">Lusaka, Zambia</div>
+      <div class="info-sub">Remote-friendly</div>
+    </div>
+    <div class="info-row">
+      <div class="info-label">Focus</div>
+      <div class="info-val">Full-Stack · Data · Security</div>
+      <div class="info-sub">Expanding across all three</div>
+    </div>
+    <div class="info-row">
+      <div class="info-label">Portfolio</div>
+      <div class="info-val">ronah24.github.io/Portfolio-</div>
+      <div class="info-sub">Live site</div>
+    </div>
+    <div class="info-row">
+      <div class="info-label">Email</div>
+      <div class="info-val" style="font-size:.85rem">ronahmbewe24@gmail.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Full-Stack Development</span>
+    <span class="marquee-item">React &amp; Node.js</span>
+    <span class="marquee-item">AgriTech — Tulime</span>
+    <span class="marquee-item">Data Analysis</span>
+    <span class="marquee-item">Power BI</span>
+    <span class="marquee-item">Python &amp; Pandas</span>
+    <span class="marquee-item">Cybersecurity</span>
+    <span class="marquee-item">Healthcare Systems</span>
+    <span class="marquee-item">Lusaka, Zambia</span>
+    <span class="marquee-item">Open Source</span>
+    <span class="marquee-item">Full-Stack Development</span>
+    <span class="marquee-item">React &amp; Node.js</span>
+    <span class="marquee-item">AgriTech — Tulime</span>
+    <span class="marquee-item">Data Analysis</span>
+    <span class="marquee-item">Power BI</span>
+    <span class="marquee-item">Python &amp; Pandas</span>
+    <span class="marquee-item">Cybersecurity</span>
+    <span class="marquee-item">Healthcare Systems</span>
+    <span class="marquee-item">Lusaka, Zambia</span>
+    <span class="marquee-item">Open Source</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label reveal">About Me</div>
+  <h2 class="section-title reveal d1">Passionate builder,<br><em>problem-first thinker.</em></h2>
+  <div class="about-layout">
+    <div class="about-text reveal d1">
+      <p>I'm <strong>Ronah Mbewe</strong>, a software developer based in <strong>Lusaka, Zambia.</strong> I started with a hospital management system for school, realised I genuinely loved building things, and haven't stopped since.</p>
+      <p>I built <strong>Tulime</strong> to help Zambian smallholder farmers manage their operations — because technology should work for communities, not just companies with big budgets.</p>
+      <p>I'm deliberately expanding into <strong>data analysis</strong> (Python, Pandas, Power BI) and <strong>cybersecurity</strong> — to understand systems from every angle: how they're built, what the data reveals, and whether they're secure.</p>
+      <div class="about-tags">
+        <span class="atag">Full-Stack Dev</span>
+        <span class="atag">AgriTech</span>
+        <span class="atag">Data Analysis</span>
+        <span class="atag">Power BI</span>
+        <span class="atag">Cybersecurity</span>
+        <span class="atag">Open Source</span>
+      </div>
+    </div>
+    <div class="about-stats reveal d2">
+      <div class="stat-cell">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Projects shipped</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Tech domains</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" style="font-size:1.6rem;letter-spacing:-.01em">808</div>
+        <div class="stat-label">Dev-House collab</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">ZM</div>
+        <div class="stat-label">Based in Zambia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label reveal">What I Do</div>
+  <h2 class="section-title reveal d1">Services I <em>offer.</em></h2>
+  <div class="services-grid">
+    <div class="service-item reveal d1">
+      <div class="service-num">01</div>
+      <div class="service-name">Web Development</div>
+      <p class="service-desc">Full-stack web applications built with React, Node.js, and SQL databases. From concept to deployed product.</p>
+    </div>
+    <div class="service-item reveal d2">
+      <div class="service-num">02</div>
+      <div class="service-name">Data Analysis</div>
+      <p class="service-desc">Python-based data analysis using Pandas and Matplotlib. Dashboards and insights with Power BI.</p>
+    </div>
+    <div class="service-item reveal d3">
+      <div class="service-num">03</div>
+      <div class="service-name">Security Auditing</div>
+      <p class="service-desc">Network vulnerability scanning, port analysis, and basic security assessments for small systems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-label reveal">Projects</div>
+      <h2 class="section-title reveal d1">Things I've <em>built.</em></h2>
+    </div>
+    <a href="https://github.com/ronah24" class="gh-all reveal" target="_blank" rel="noopener">All repos on GitHub</a>
+  </div>
+
+  <div class="proj-list">
+    <div class="proj-row reveal">
+      <div class="proj-index">01</div>
+      <div>
+        <span class="proj-badge badge-agri">AgriTech</span>
+        <div class="proj-name">Tulime</div>
+        <p class="proj-desc">Farmer management platform for Zambian smallholder farmers. Tracks inputs, crop progress, and market access. Full frontend and backend.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">REST API</span>
+        </div>
+      </div>
+      <a href="https://github.com/ronah24/tulime" class="proj-arrow" target="_blank" rel="noopener">&#8599;</a>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-index">02</div>
+      <div>
+        <span class="proj-badge badge-fs">Full Stack</span>
+        <div class="proj-name">HealthNet</div>
+        <p class="proj-desc">Hospital management system covering patients, appointments, staff scheduling, and billing. Built like a real system, started as a school project.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">HTML/CSS</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">MySQL</span>
+        </div>
+      </div>
+      <a href="https://github.com/ronah24/HealthNet" class="proj-arrow" target="_blank" rel="noopener">&#8599;</a>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-index">03</div>
+      <div>
+        <span class="proj-badge badge-co">Collaboration</span>
+        <div class="proj-name">ExamBridge</div>
+        <p class="proj-desc">Collaborative project with Dev-House808. Smarter exam preparation tools for students, built and shipped as a team.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Team Project</span>
+        </div>
+      </div>
+      <a href="https://github.com/Dev-House808/ExamBridge" class="proj-arrow" target="_blank" rel="noopener">&#8599;</a>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-index">04</div>
+      <div>
+        <span class="proj-badge badge-da">Data Analysis</span>
+        <div class="proj-name">Zambia Agricultural Insights</div>
+        <p class="proj-desc">Python analysis of crop yields, rainfall, and market prices across Zambia's 10 provinces (2018-2024). Five visualisations, real insights, connected to Tulime's mission.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">Matplotlib</span>
+          <span class="stack-tag">Seaborn</span>
+        </div>
+      </div>
+      <a href="https://github.com/ronah24/zambia-agri-insights" class="proj-arrow" target="_blank" rel="noopener">&#8599;</a>
+    </div>
+
+    <div class="proj-row proj-soon reveal">
+      <div class="proj-index">05</div>
+      <div>
+        <span class="proj-badge badge-cy">Cybersecurity</span>
+        <div class="proj-name">NetScan — Network Vulnerability Scanner <span style="font-size:.7rem;font-weight:500;font-family:var(--M);color:var(--muted);letter-spacing:.06em;margin-left:8px">In Progress</span></div>
+        <p class="proj-desc">Python CLI tool scanning networks for open ports, identifying running services, and flagging dangerous security configurations.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Networking</span>
+          <span class="stack-tag">Security</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label reveal">Skills</div>
+  <h2 class="section-title reveal d1">What I <em>work with.</em></h2>
+  <div class="skills-grid reveal d2">
+    <div class="skill-col">
+      <div class="skill-col-title">Frontend</div>
+      <ul class="skill-list">
+        <li class="skill-item">HTML &amp; CSS</li>
+        <li class="skill-item">JavaScript</li>
+        <li class="skill-item">React</li>
+        <li class="skill-item learning">TypeScript <span class="learning-tag">learning</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Backend</div>
+      <ul class="skill-list">
+        <li class="skill-item">Node.js</li>
+        <li class="skill-item">REST APIs</li>
+        <li class="skill-item">MySQL</li>
+        <li class="skill-item">PostgreSQL</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Data Analysis</div>
+      <ul class="skill-list">
+        <li class="skill-item learning">Python <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Pandas <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Matplotlib <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Power BI <span class="learning-tag">learning</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Cybersecurity</div>
+      <ul class="skill-list">
+        <li class="skill-item learning">Network Scanning <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Linux CLI <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Wireshark <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Security Concepts <span class="learning-tag">learning</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Tools &amp; DevOps</div>
+      <ul class="skill-list">
+        <li class="skill-item">Git &amp; GitHub</li>
+        <li class="skill-item">VS Code</li>
+        <li class="skill-item learning">Docker <span class="learning-tag">learning</span></li>
+        <li class="skill-item learning">Linux <span class="learning-tag">learning</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Soft Skills</div>
+      <ul class="skill-list">
+        <li class="skill-item">Problem Solving</li>
+        <li class="skill-item">Self-Learning</li>
+        <li class="skill-item">Communication</li>
+        <li class="skill-item">Team Collaboration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label reveal">Contact</div>
+  <h2 class="section-title reveal d1">Let's build something <em>real.</em></h2>
+  <div class="contact-grid">
+    <div class="reveal d1">
+      <p class="contact-intro">Have a project, an opportunity, or just want to connect? I'm especially interested in work that solves <strong>real problems for real people.</strong></p>
+      <div class="contact-links">
+        <a href="mailto:ronahmbewe24@gmail.com" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <div class="cl-label">Email</div>
+            <div class="cl-val">ronahmbewe24@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://github.com/ronah24" class="contact-link" target="_blank" rel="noopener">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div>
+            <div class="cl-label">GitHub</div>
+            <div class="cl-val">github.com/ronah24</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/ronah-mbewe-4a1b71314" class="contact-link" target="_blank" rel="noopener">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <div class="cl-label">LinkedIn</div>
+            <div class="cl-val">Ronah Mbewe</div>
+          </div>
+        </a>
+        <div class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="cl-label">Location</div>
+            <div class="cl-val">Lusaka, Zambia — Remote OK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="cform reveal d2" action="https://formspree.io/f/xkgvpglr" method="POST">
+      <div class="frow">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="What is this about?" />
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-amber">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Ronah <span>Mbewe</span></div>
+  <div class="footer-copy">2026 — Lusaka, Zambia</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
